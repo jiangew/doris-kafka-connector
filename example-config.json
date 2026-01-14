@@ -1,0 +1,40 @@
+{
+  "source": {
+    "name": "doris-source-connector-example",
+    "config": {
+      "connector.class": "org.apache.doris.kafka.connector.source.DorisSourceConnector",
+      "tasks.max": "1",
+      "doris.host": "localhost",
+      "doris.port": "9030",
+      "doris.user": "root",
+      "doris.password": "",
+      "doris.database": "test_db",
+      "doris.table": "test_table",
+      "doris.topic.prefix": "doris-cdc",
+      "doris.mode": "timestamp",
+      "doris.poll.interval.ms": "5000",
+      "doris.batch.size": "1000"
+    }
+  },
+  "sink": {
+    "name": "doris-sink-connector-example",
+    "config": {
+      "connector.class": "org.apache.doris.kafka.connector.sink.DorisSinkConnector",
+      "tasks.max": "1",
+      "topics": "orders-topic",
+      "doris.name": "orders_sink",
+      "doris.urls": "doris-fe-host-1:8030;doris-fe-host-2:8030",
+      "doris.user": "sink_user",
+      "doris.password": "sink_password",
+      "doris.queryPort": "9030",
+      "doris.httpPort": "8040",
+      "topic2table.map": "{\"orders-topic\":\"orders_db.orders\"}",
+      "buffer.count.records": "5000",
+      "buffer.size.bytes": "10485760",
+      "buffer.flush.time": "10",
+      "sink.labelPrefix": "orders_sink_label",
+      "converter.mode": "json",
+      "delivery.guarantee": "AT_LEAST_ONCE"
+    }
+  }
+}

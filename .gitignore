@@ -1,0 +1,37 @@
+# Maven / Gradle build output
+/target/
+/build/
+/out/
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local configuration
+*.properties.local
+*.env
+
+# Generated reports
+/surefire-reports/
+/failsafe-reports/
